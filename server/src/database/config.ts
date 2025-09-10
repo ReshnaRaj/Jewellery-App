@@ -1,7 +1,4 @@
 import sql from 'mssql';
-
-
-
 export const config: sql.config = {
   server: process.env.DB_SERVER!,
   database: process.env.DB_NAME!,

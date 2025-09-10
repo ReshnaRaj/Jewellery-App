@@ -1,10 +1,16 @@
 "use client";
 import Link from 'next/link';
-import { useAuth } from '@/context/AuthContext';
+import { useState } from 'react';
 import { ShoppingCart, LogIn, LogOut, User2, Gauge } from 'lucide-react';
 
 export default function Navbar() {
-  const { user, logout } = useAuth();
+   const [user, setUser] = useState<{ firstName: string; role: string } | null>({
+    firstName: "Reshna",
+    role: "admin", // try "user" or null for testing
+  });
+  const logout=()=>{
+    setUser(null)
+  }
 
   return (
     <header className="sticky top-0 z-40 border-b bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60">

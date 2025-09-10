@@ -22,7 +22,7 @@ const app = express();
 
 app.use(helmet());
 app.use(cors({
-  origin: process.env.BASE_URL,
+  origin: process.env.CORS_ORIGIN,
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   credentials: true,
 }));

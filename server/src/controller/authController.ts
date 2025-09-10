@@ -8,6 +8,7 @@ import sql from "mssql";
 export const registerUser = async (req: Request, res: Response) => {
   try {
     const { email, password, firstName, lastName } = req.body;
+    console.log(req.body,"request body")
 
     if (!email || !password || !firstName || !lastName) {
       return res.status(400).json({ error: "All fields are required" });
@@ -23,6 +24,7 @@ export const registerUser = async (req: Request, res: Response) => {
     }
 
     const pool = await getConnection();
+    console.log(pool,"pool data")
 
     const existingUser = await pool.request()
       .input("email", sql.NVarChar, email)
