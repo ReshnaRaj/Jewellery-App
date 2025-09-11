@@ -141,15 +141,16 @@ import prisma from "../prisma";
 
 export const registerUser = async (req: Request, res: Response) => {
   try {
-    const { email, password, firstName, lastName, role } = req.body;
+    const { name, email, password } = req.body;
+
     const passwordHash = await bcrypt.hash(password, 10);
-    const newUser = await prisma.user.create({
+
+    const newUser = await prisma.userData.create({
       data: {
+        name,
         email,
-        passwordHash: passwordHash,
-        firstName,
-        lastName,
-        role:"customer"
+        passwordHash,
+        role: "customer",  
       },
     });
 
@@ -158,6 +159,7 @@ export const registerUser = async (req: Request, res: Response) => {
     res.status(500).json({ message: error.message });
   }
 };
+
 
 // LOGIN
 export const loginUser = async (req: Request, res: Response) => {

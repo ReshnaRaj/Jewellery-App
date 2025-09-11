@@ -1,9 +1,9 @@
 import { publicAxios } from "../axiosInstance";
 export const registeration=async (formData:object)=>{
     try {
-        console.log(formData,"formData")
+       
         const response=await publicAxios.post('/auth/register',formData)
-        console.log(response,"client side ")
+ 
         return response
     } catch (error) {
         
